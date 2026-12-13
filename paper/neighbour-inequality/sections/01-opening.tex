@@ -1,0 +1,48 @@
+\thispagestyle{intro}
+\pdfbookmark[0]{Fewer households, more neighbours}{title}
+\noindent{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Fewer households, more neighbours\par}
+\vspace{3pt}
+\noindent{\sffamily\fontsize{15.1}{18.5}\selectfont\color{accent}
+When distance limits reverse income-group\\differences in neighbour degree\par}
+\vspace{11pt}
+\noindent{\bfseries S M Abdulla Al Mamun}\par
+\noindent{\sffamily\small\color{muted}University of Manchester\par}
+\vspace{9pt}
+{\color{hairline}\hrule height .65pt}
+\vspace{8pt}
+\noindent{\sffamily\bfseries\color{accent}Abstract}\par\smallskip
+{\small\noindent
+A distance limit can change which income group has more neighbours. We vary the search radius for the ten nearest households in \V{N} Virginia and Massachusetts localities with \V{people} synthetic residents. In the original Virginia sample, removing a \dist{} limit changed the difference in mean neighbour degree between the top and bottom household income fifths from \V{Alo} to \(+\V{Ahi}\) ties per person. The ranking reversed in \V{reversed} of \V{N} localities across three samples. Without a limit, higher-income residents reached fewer households but more people in every locality. The mean gap stayed positive beyond approximately \V{Arm}, \V{Brm} and \V{Crm}\,m in the three samples. We derive a finite test for an entire class of weights on additional occupants. All \V{reversed} reversals survived diminishing contributions when the second occupant counted at least half a unit. When we also required the reversal to hold after excluding co-located households, \V{concaveboth0} remained. Only \V{compound} combined networks reversed, chiefly because other layers changed the starting gap. Aggregate bounds established \V{allsign} of \V{fn} revised signs but only \V{allboth} of \V{frev} reversals in a separate family-network test. These results concern constructed opportunities for contact.\par}
+\medskip
+\noindent{\sffamily\small\color{muted}\textbf{Keywords}\quad Spatial networks, register data, neighbourhoods, household size, income inequality\par}
+\vspace{7pt}
+{\color{hairline}\hrule height .65pt}
+\section{Introduction}\label{sec:intro}
+Who has more neighbours, people in higher-income households or people in lower-income households? A register can locate every household and still leave that question open. An analyst must decide how far a neighbourhood extends, how many homes to include and how many people a home contributes. These choices enter the social comparison before anyone calculates a network statistic. A register network with millions of residents can therefore give a precise answer to a question whose meaning changes from one release to the next.
+
+Consider the synthetic population of Frederick County, Virginia. Under a rule that selects up to ten nearby households within \dist{}, the mean neighbour count in the top income fifth minus the mean in the bottom fifth is \V{Fredlo} ties per person. Remove the distance limit, keeping every person at the same location, and the gap becomes $+\V{Fredhi}$. The contrast looks very different if we count everyone reachable through home, work, school or the neighbourhood. In that network the higher-income group starts \V{Fredtlo} ties ahead and ends \V{Fredthi} ahead. Both ways of counting record a substantial gain. Only one changes the ordering.
+
+\fig{example}{\textbf{The starting gap determines what a gain can change.} Each row compares the top and bottom local income fifths in one synthetic county. The markers give the difference in mean degree at two distance limits. The combined network counts each distinct person once across four layers.}
+
+Stafford County illustrates why the distinction matters for interpretation (\F{example}). Its neighbour gap moves from \V{Stafflo} to $+\V{Staffhi}$, while its combined gap moves from \V{Stafftlo} to $+\V{Staffthi}$. An analyst who recorded only the direction of the combined difference would find that the rule matters in Stafford and appears unimportant in Frederick. An analyst who recorded only how much the differences move would miss the change in ranking. We study both the movement and the point at which each comparison crosses zero.
+
+A change in the Dutch person network gives this question a practical setting. The earlier construction used the closest households within a short radius \citep{vanderlaan2022,vanderlaan2023}. A later version selected the closest addresses without that radius, changed eligibility and introduced a separate sample of nearby residents \citep{cbs2023}. An address can contain several households, so the revision changes both the spatial search and the number of people admitted by a single selection. Applying both revisions at once cannot reveal how much each one contributes. Separating them matters whenever a data provider updates a series or a researcher compares networks that use different units.
+
+The problem is particularly consequential for work on inequality. Published studies use differences in degree, closure and exposure to describe how access to potential contacts varies by socioeconomic position \citep{bokanyi2023,kazmina2024,chettyI}. These quantities answer different questions. A person can have many neighbours who all belong to the same income group, or few neighbours who span several groups. The size of a network supplies no direct answer about its composition. Here we isolate one elementary quantity, the number of distinct people that a rule places next door. It is a useful starting point because every contribution to it can be counted.
+
+Two earlier studies motivate the design. One compared several construction rules and found that a Virginia income gap in clustering kept its direction as its magnitude changed \citep{mamp}. The other predicted network statistics from affiliations and identified difficulties with nearest-home rules when many households share a building \citep{mamt}. These results leave the direction of a neighbour-degree gap open. We revisit the same \V{An} Virginia localities to explain an endpoint contrast found in their saved results. We then examine smaller Virginia localities that had not entered that comparison and a separate set of Massachusetts counties. The distinction between the original observation and the additional tests matters because the observation suggested the question.
+
+The argument starts with a simple identity. The mean number of people reached equals the mean number of neighbouring households multiplied by the mean size of a household encountered along those links. The second mean weights each household by how often residents reach it. A group can visit fewer homes in this calculation and still reach more people if those homes are sufficiently large. A radius restriction can depress the number of nearby homes enough to outweigh the advantage in household size. Lifting the restriction can let that advantage determine the ordering, even when the higher-income group continues to reach fewer homes.
+
+One might address this ambiguity by assigning a single unit of exposure to each home. That is appropriate when a researcher wants to count separate households. It discards information about how many people live there. Counting every occupant equally makes a different assumption. An intermediate rule might give the second person some additional weight and give each later person a smaller increment. Picking one such schedule would replace the distance choice with a choice about weights. We instead ask which comparisons survive every schedule satisfying stated restrictions on those increments.
+
+A further difficulty arises when the analyst receives only summary tables. A neighbour added by a wider radius may already be a colleague. Separate changes in mean degree cannot reveal how often the new ties overlap existing ones in each income group. Yet an overall duplicate count limits how far the two group means can move. The practical question is whether that information is enough to fix a sign, especially when the original and revised gaps are small.
+
+\Needspace{11\baselineskip}We make three contributions.
+\begin{enumerate}
+\item We trace the income gap at every distance at which the selected pairs change. The analysis distinguishes the earliest sign change, the final one and the sign of the mean across localities.
+\item We separate the number of homes reached from their occupancy and derive a finite test for a reversal under diminishing contributions from additional occupants. We repeat the test when households at the same coordinates cannot nominate each other.
+\item We separate the effects of existing ties and newly duplicated ties on the combined comparison. We derive bounds for incomplete summaries and test whether they can establish both a revised direction and a reversal.
+\end{enumerate}
+Together these comparisons identify which parts of an income ranking follow from the observed inputs to a construction and which require a judgement about the meaning of a neighbour. Our evidence comes from synthetic populations. We can vary the rule while holding their residents fixed, but cannot infer the frequency of social contact from the resulting links.
+\FloatBarrier

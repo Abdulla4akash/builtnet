@@ -1,0 +1,215 @@
+\par\bigskip
+\appendix
+\section{Weight restrictions and exact cutoffs}\label{sec:appweights}
+\subsection{Which localities determine the interval?}
+At a fixed second increment \(t\), a locality passes the zero-margin test if
+\[
+ C_1(\V{radius})+t\left[\max_{k\geq2} C_k(\V{radius})-C_1(\V{radius})\right]<0,\qquad
+ C_1(\infty)+t\left[\min_{k\geq2} C_k(\infty)-C_1(\infty)\right]>0 .
+\]
+Both inequalities are linear. Each cuts out an interval of \(t\) in \([0,1]\), possibly empty. Intersecting the intervals gives the set of second increments for which every admissible tail gives the reversal. An equality at either endpoint fails the strict test.
+
+\T{binding} gives the three cases that determine how many localities can pass simultaneously. In Manassas city, the smallest open gap among caps of two or more occurs at two. Moving away from a one-per-household count must put enough weight on that cap to overcome the negative household gap. In Campbell County the largest short-radius gap occurs at a cap of ten. Too much weight on that cap would erase the initial disadvantage. With the other localities included, the common interval for \V{best} of the \V{N} places is exactly
+\begin{equation}
+ \frac{\text{\V{leftn}}}{\text{\V{leftd}}} < t <
+ \frac{\text{\V{rightn}}}{\text{\V{rightd}}} .
+ \label{eq:crit}
+\end{equation}
+The fractions use integer group counts before rounding. Caroline County cannot pass. Its largest possible short-radius gap is already positive at \(t=0\) and remains positive at \(t=1\). The maximum is affine between those points. No other choice of \(t\) can restore a guarantee there.
+
+\tbl{binding}{Localities determining the range of common second increments.}{Each block shows the household gap, the relevant extreme among caps of at least two, and a cap attaining it. The short-radius test uses the largest gap, the open test the smallest. Values are rounded for display only.}
+
+\subsection{Allowing marginal contributions to increase}
+Let \(B_j(r)\) be the difference between the groups in the mean number of destinations with at least \(j\) occupants. An additional unit of cap contributes one at precisely those destinations, so \(B_j=C_j-C_{j-1}\), with \(C_0=0\). Without any ordering restriction after \(a_2=t\), the minimum and maximum for \(0\leq a_j\leq1\), \(j\geq3\), are
+\[
+ C_1+tB_2+\sum_{j=3}^{M}\min(0,B_j)
+ \quad\text{and}\quad
+ C_1+tB_2+\sum_{j=3}^{M}\max(0,B_j).
+\]
+Each summand is optimised by setting its coefficient to zero or one. The two expressions are again affine in \(t\), so the endpoint test in \eqref{eq:joint} still applies. This larger class allows an extra contribution to rise after falling to zero. It provides a check on the ordering assumption.
+
+\T{weightscohort} separates the diminishing-weight results by sample. The main and refill columns at the one-unit margin need not contain the same places. In Virginia B one locality that passes the refill test fails the original test. Counting an intersection requires retaining the locality identifiers.
+
+\tbl{weightscohort}{Diminishing contributions with the second occupant worth at least one half.}{Counts use unrounded values. Both is the intersection of the main and refill sets in the same sample and at the same margin. Each test uses the full range of admissible later increments.}
+\FloatBarrier
+
+\subsection{Does a shorter list of caps suffice?}
+A reduced test checks the two mixtures of \(C_1\) with \(C_2\) or \(C_M\). It checks each at \(t=\rho\) and \(t=1\). Under this test the household contribution, the contribution from two occupants and the full person count must all be available. The reduced test can miss an interior cap at which a gap is smaller or larger than at either extreme.
+
+At \(\rho=\V{half}\) the reduced test and the full test gave identical locality decisions in every row of \T{shortcut}. We then compared them over the whole range \(0\leq\rho\leq1\). Each individual inequality is affine in \(t\), so its feasible lower bounds form an interval ending at one, or the empty set. Comparing these intervals exactly identified \V{shortcutDiff} differences across \V{shortcutN} combinations of locality, ranking and margin. All involved the refill ranking. Richmond city differed at each margin and Charlottesville city at one tie.
+
+\tbl{shortcut}{How often a shorter list of caps gives the full decision.}{Columns three to six count localities passing at \(\rho=\V{half}\), out of \V{N}. Cap two and Full size each test one cap in addition to the household term. Both uses these two tests together. Ever differ counts places where Both and All caps disagree for at least one \(\rho\) anywhere in the unit interval.}
+
+For Richmond city at zero margin the reduced test requires \(\rho\) above about \V{richMin}. The full test requires it above about \V{richMax}. At \(\rho=\V{richT}\) the smallest open gap under the reduced test is \(+\V{richShort}\). Mixing the household count with the cap of \V{richK} instead gives \(\V{richFull}\). All relevant short-radius gaps are negative. The discrepancy is small in exposure units but changes the sign. We chose this example after comparing the tests. The half-weight result would give no evidence of such a failure on its own.
+\FloatBarrier
+
+\section{Geographic sensitivity checks}\label{sec:appspatial}
+\subsection{Selection, weights and the boundary}
+\T{controls} reports both directions of reversal together. Only one aspect changes in each row except where the unit and radius change together. Under equal origin weights each resident of household \(i\) receives weight \(1/s_i\) in the group mean. The adjusted income calculation reranks households on income divided by \(\sqrt{s_i}\) and returns to equal person weights. Both changes retain most reversals. Reducing the quota to five has a larger effect, especially with a one-tie margin.
+
+For the boundary check we add all households in the same state within \V{buffer}\,km of a focal household but outside its locality. We recompute outgoing and incoming nominations on that enlarged set, then calculate group means only for the focal residents. This preserves the original group labels. The check gives the same reversal counts as the main construction in each sample. The finite buffer cannot reproduce an unrestricted nationwide search.
+
+\tbl{controls}{Reversals under changes to the geographic and income rules.}{A and B denote the two Virginia samples, MA the Massachusetts sample. Entries report counts over all localities. The \(>1\) columns require both gaps to exceed one tie in absolute value. Households to locations compares households at \dist{} with open residence locations. Matching IDs refer to the residence identifier.}
+
+\subsection{Two ways to lose a reversal}
+Removing pairs with equal coordinates after ranking removes the same contribution at both positive radii. Each endpoint changes by the same amount, so the change between the endpoints is unaltered. Excluding these households from eligibility before ranking also changes the destinations that can replace them. For the \V{lost} cases in \T{exceptions}, two short-radius gaps became positive after refilling. The other four open gaps became negative. This distinction would be lost if the analysis recorded only the number of reversals remaining.
+
+\tbl{exceptions}{Every upward reversal lost when the ranking excludes co-located households.}{The two columns at left use the standard household ranking. Those at right use the nearest eligible households at different coordinates. Gaps count people per resident.}
+
+\subsection{Income shuffles and tied distances}
+We shuffled the household income labels \V{shuffles} times in each locality. Each draw assigns one label to all residents of a household. A second set of \V{shuffles} shuffles restricts the exchange of labels to households with the same number of occupants. This preserves the association between income group and the size of the origin household. Residents keep all of their original neighbours in both exercises. The shuffles within size groups retained positive mean gaps under the open rule, but the means were much smaller than the original gaps (\T{diagnostics}).
+
+An independent check keeps the income groups fixed and changes the random perturbations used to rank candidates. Across the \V{ties} additional rankings the open mean in each sample varied by less than a tenth of a tie, and the counts of upward reversals were unchanged. This comparison varies the order of near ties. It leaves coordinates and the rule for admitting a co-located destination intact.
+
+\tbl{diagnostics}{Mean neighbour gaps after label shuffles and alternative tie rankings.}{Unif. permits a shuffle over all households. Size restricts shuffling to equal household sizes. Shuffle results average over draws and then localities. The last two show the minimum and maximum open sample mean across alternative ranking draws.}
+
+\subsection{Averaging the two orders of changing a rule}
+Let \(H_r\) and \(R_r\) denote gaps under household and residence-location selection at radius \(r\). In this calculation the letter \(R\) refers to the residence rule. Set
+\[
+ D_H=H_\infty-H_{\V{radius}},\qquad D_R=R_\infty-R_{\V{radius}}.
+\]
+The interaction \(D_R-D_H\) measures how much the distance change depends on the unit. Changing distance before unit gives \(D_H\) and \(R_\infty-H_\infty\). Changing unit before distance gives \(R_{\V{radius}}-H_{\V{radius}}\) and \(D_R\). Averaging like terms in the two orders gives
+\[
+ R_\infty-H_{\V{radius}}=
+ \underbrace{\frac{D_H+D_R}{2}}_{\text{distance}}+
+ \underbrace{\frac{(R_{\V{radius}}-H_{\V{radius}})+(R_\infty-H_\infty)}{2}}_{\text{unit}} .
+\]
+\T{interaction} shows that the interaction can be small even when the two terms nearly cancel. In Virginia A the effect of distance is positive with either unit. Switching from households to locations offsets most of this mean increase.
+
+\tbl{interaction}{Decomposition of the joint change in the neighbour gap.}{All numeric differences are sample means in ties per person. Distance and Unit sum to the joint change before rounding. Positive counts localities where the joint change was positive, regardless of the sign of the starting gap.}
+\FloatBarrier
+
+\section{A different population generator}\label{sec:appsim}
+The additional simulations use the generator from the earlier construction study \citep{mamp}. Its larger setting has \V{largeHH} households, a square region \V{const38}\,km on a side, \V{twelve} settlement centres and an employer size limit of \V{largeseats}. The smaller setting has \V{smallHH} households in a region \V{twelve}\,km on a side, four centres and a limit of \V{smallseats}. Household income ranks combine a standardised spatial field with independent noise. The field has coefficient \(\V{half}\) and the noise with coefficient \(\sqrt{1-\V{half}^2}\). The specification allows residential sorting without a direct density term.
+
+The earlier populations use seeds \V{earlyseed} through \V{lastseed} at each scale. We also generated small populations from \V{pseed} through \V{pstop} with two travel specifications per seed. In the alternative specification, the decay length for the school and work choices of a person in fifth \(q\) is multiplied by
+\(\exp[-\V{travel}(q-3)/2]\).
+This shortens the distance scale at higher incomes and lengthens it at lower incomes. Household locations, memberships and income assignments are identical within pairs.
+
+\T{generator} and \F{generator} show both upward and downward reversals. None of the \V{genN} comparisons cleared a tie in both directions. The algorithm alone does not force a large reversal. Several population features differ from the geographic samples, so this comparison cannot identify which of them matters most.
+
+\tbl{generator}{Neighbour gaps and reversal counts in the separate generator.}{Each row covers \V{gensize} seeds. Up and Down count negative-to-positive and positive-to-negative reversals. The final column requires separation of more than one tie at each end. The last two rows describe the same households.}
+
+\fig{generator}{\textbf{No simulated reversal clears a tie at both ends.} Shading indicates opposite signs. In B the paired travel rules preserve every neighbour link, so squares coincide with circles.}
+\FloatBarrier
+
+\section{Bounds on duplicated endpoints}\label{sec:appbounds}
+\subsection{Attainable extrema for the count constraints}
+Group the endpoints into the bottom fifth \(B\), the middle three fifths \(M\) and the top fifth \(T\). Suppose that the duplicate count in group \(g\) lies between \(K_g\) and \(U_g^*\). The lower bound can come from duplicates known to occur within a household. The upper bound in a nested addition is \(A_g\). Define
+\[
+ P'=P-\frac{K_T}{n_T}+\frac{K_B}{n_B},\qquad
+ b_g=U_g^*-K_g,\qquad d=Q-\sum_g K_g.
+\]
+A feasible allocation requires \(0\leq d\leq\sum_g b_g\). Among allocations consistent with this total and the three bounds, the smallest and largest revised gaps are
+\begin{align}
+ G_{\min}&=P'-\frac{\min(b_T,d)}{n_T}
+                  +\frac{\max(0,d-b_T-b_M)}{n_B},\label{eq:min}\\
+ G_{\max}&=P'+\frac{\min(b_B,d)}{n_B}
+                  -\frac{\max(0,d-b_B-b_M)}{n_T}.\label{eq:max}
+\end{align}
+The coefficient of a residual duplicate is negative in \(T\), zero in \(M\) and positive in \(B\). To minimise the gap, assign as many as possible to \(T\), then to \(M\), and put the remainder in \(B\). Any allocation violating this order permits a move that reduces the gap. Reversing the order gives the maximum. The two allocations are integer when the inputs are integer. They establish sharp endpoints for this allocation problem. They need not be attainable by simple undirected graphs on the given individuals.
+
+If no middle capacity is supplied, \(b_M=d\) is sufficient. With no known duplicates this yields \eqref{eq:global}. If the middle duplicate count is known exactly, set \(K_M=U_M^*\) to that count. Its residual capacity becomes zero. The household release also supplies the middle capacity from the total additions in that group. In all \V{fn} fresh family cases that capacity could accommodate the full residual count. Its inclusion alone did not change either endpoint. A known exact count can still narrow the interval substantially.
+
+\subsection{Two graphs with identical summaries}\label{sec:counter}
+An interval that includes zero can reflect genuine lack of information. We use a ten-person example from the pilot to show that even the release with both extra counts can fail. The construction applies to arbitrary layer additions. It makes no assumption that the two added layers can arise from the same nearest-household algorithm.
+
+\begin{proposition}[Indistinguishable additions]\label{prop:nonid}
+For any fixed margin \(m\geq0\) there are two additions to the same simple undirected graph with identical added degrees for every person, identical overall overlap, identical within-household duplicate counts and identical revised totals for each of the three middle groups. One addition reverses the initial gap beyond \(m\) and the other preserves its sign beyond \(m\).
+\end{proposition}
+\begin{proof}
+Place each person in a separate household. Let T1 and T2 belong to the top group, B1 and B2 to the bottom, and let the middle groups consist of \(\{a,c\}\), \(\{b,d\}\) and \(\{e,f\}\). Start with the five fixed edges in \F{matched}. The mean degree difference is \(+\V{matchP}\). Each addition supplies one edge incident on each of the four extreme-group members and one on each of \(a,b,c,d\). Both add four edges to the changing layer, of which two duplicate existing pairs. Each of the middle groups therefore has the same revised degree sum across the two graphs, and no duplicate lies within a household.
+
+In A the two duplicated pairs touch the top group. Only the bottom group gains a neighbour per person, giving \(\V{matchL}\). In B the two duplicated pairs touch the bottom group. Only the top group gains a neighbour per person, giving \(+\V{matchU}\). These are precisely the two endpoints of \eqref{eq:min} and \eqref{eq:max} with the pooled middle count supplied.
+
+For a larger margin replace each vertex by \(k\) people, each in a separate household with the same group as the original vertex. Replace each edge in each layer by all \(k^2\) pairs between its two sets of copies. Each copy has \(k\) times the original degree. The equalities between releases persist, all gaps scale by \(k\), and any integer \(k>2m\) suffices.
+\end{proof}
+
+\fig{matched}{\textbf{The same degree summaries permit opposite answers.} Single solid edges belong only to the fixed graph. Dashed edges occur only in the added layer. Double lines show edges present in both. The initial graph consists of the single solid and double lines. Node f is isolated in both cases.}
+
+The construction also gives a direct test of the shortcut \(P\). It returns the initial gap in both cases, since the added degree is identical in the extreme groups. Any rule that always assigns a sign from these summaries alone must be wrong for at least one of the two graphs. This explains why withholding a sign has a role even when the shortcut succeeds on most cases in the simulations.
+
+\subsection{Changes that also remove links}
+For a replacement let \(F_g\) be the degree sum of the union of unchanged layers and \(A_g\) the degree sum of the target layer. Use the gap of the unchanged union in place of the old gap in \eqref{eq:point}. Each duplicated endpoint must occur on both sides of the union. Hence \(U_g^*=\min(F_g,A_g)\). The global count is \(\sum_g(F_g+A_g)-\sum_g Y_g\), where \(Y_g\) denotes the target union degree sum. Only its total is used. The resulting interval describes the target union. A claim of reversal also requires a specified starting comparison. For the fixed-to-location rows below, this starting point is the unchanged union.
+
+An earlier calculation used a conservative substitute for unknown group sizes. With \(H\) occupied households and no missing ranks, both groups contain at least \(\lfloor H/5\rfloor\) residents. Replace the duplicate allowance \(Q/n_g\) by \(Q/\lfloor H/5\rfloor\), retaining the reported group means and the upper limit \(U_g^*/n_g\) in mean units. This can only widen the interval.
+
+\T{pilot} separates these earlier calculations from the full distance study. The pilot covered Virginia A and the two earlier simulation scales. Its alternative building rule connected people within a building group. The residence rule here chooses other locations. The pilot also relied on printed summaries with a rounding allowance. The exact count calculations use the underlying group totals. Ignoring overlap got all \V{oldN} signs right in the original nested comparisons.
+
+\tbl{pilot}{Reanalysis of the exploratory comparisons that motivated the bounds.}{Basic uses the additions. Min. is the earlier minimum-size calculation. Global uses actual group sizes. Cap. also uses the middle capacity. Home includes known household duplicates. Errors counts incorrect point signs. Dashes indicate a comparison omitted from this set of checks.}
+
+\subsection{Geographic changes and intermediate radii}
+\T{releases} shows the results of widening each radius, introducing a residence-location layer, and changing the school rule. The narrower school layer randomly partitions each school and age group into classes of at most \V{classcap} pupils. Restoring all same-school, same-age links then gives a nested addition. The middle capacity never increased the number of established signs in these rows. For the location change from \dist{} to \V{Dnear}\,m the global interval left one true reversal unresolved.
+
+\tbl{releases}{Revised combined gaps for alternative rules, each over \V{N} localities.}{Basic, Min., Glob. and Cap. count signs established with the four information sets in \T{pilot}. Flips counts true reversals, Cert. those established by the global interval and Errors incorrect point signs. The fixed-to-location rows start from the union without neighbours.}
+
+For intermediate radii we recompute \(P\) from the \dist{} starting graph. We assess each integer radius from \V{start} to \V{end}\,m and separately sum the lengths of all event intervals on which \(P\) and the true gap have opposite signs between \V{radius} and \V{end}\,m. \T{grid} reports both measures. For the household rule the disagreeing stretches sum to \V{wronglength}\,m across all places. The total combines lengths from separate localities, with dependence between successive evaluations.
+
+\tbl{grid}{Wrong signs from ignoring overlap along the radius paths.}{Checks and Wrong count whole-metre evaluations and wrong signs at those evaluations. Length sums disagreeing distances over localities. Max. miss is the largest absolute true gap over the full disagreeing intervals, in ties per person.}
+
+\subsection{Rounding released means}
+Suppose a data holder rounds each mean and the initial gap to the nearest multiple of \(2e\), with exact population sizes. The point calculation for a nested change uses the initial gap and four group means, two before and two after. Its uncertainty is bounded by \(5e\). The estimated mean duplicate count uses four population means, one each for the layer and union before and after. Its upper endpoint is the rounded difference of changes plus \(4e\), truncated below at zero. We multiply this endpoint by the population size to obtain \(Q^+\).
+
+Let tildes denote quantities computed from the rounded inputs and let \(\widetilde A_g/n_g\) be the difference of the two rounded means of the changing layer. The conservative lower and upper bounds then become
+\begin{align*}
+ \max\!\left\{\widetilde G_0-\widetilde A_B/n_B-3e,\ \widetilde P-5e-Q^+/n_T\right\},\\[-2pt]
+ \min\!\left\{\widetilde G_0+\widetilde A_T/n_T+3e,\ \widetilde P+5e+Q^+/n_B\right\}.
+\end{align*}
+The \(3e\) terms allow for the starting gap and two rounded means in each basic bound. With integer reporting only \V{rounded0} of \V{N} signs were established. At three decimal places all were established (\T{rounding}). This calculation concerns rounding alone.
+
+\tbl{rounding}{Sensitivity to the precision of the released means for the open household rule.}{A, B and MA count revised signs established at zero margin. Total \(>1\) counts calls beyond one tie over all samples. Width averages the full lengths of the intervals. Point wrong counts sign errors from using the rounded point estimate alone.}
+\FloatBarrier
+
+\section{Family comparisons by change}\label{sec:appfamily}
+The additional experiment uses the smaller generator from \Sx{appsim} with all seeds from \V{fseed} through \V{fstop}. The starting network joins households, work groups, school years and neighbours within \dist{}. For work we retain up to \V{maxwork} colleagues per worker ranked by proximity of homes in the same employer. The school groups here use the generator's school and year identifiers. Household members form a clique. Each setting uses the same rule for household nominations as the earlier simulations.
+
+The core layer links parents and children, siblings, grandparents and grandchildren, aunts or uncles and their nieces or nephews, cousins, and co-parents. The extension adds partners and in-laws to these relations. Each comparison counts only the previously absent pairs in the family layer. We formed the four-layer union, added the core links, then added the extension. At each step we counted duplicate endpoints by intersecting the added pairs with the preceding union. A separate intersection with household pairs supplies the known subset.
+
+For scoring, each release excludes the revised combined totals of the two extreme groups. The calculation of the middle count uses the pooled union total for the middle groups. We compared the resulting intervals with the true group gaps after the calculation. Because every seed supplies both travel settings and both family changes, the four comparisons share information. \T{familysplit} preserves that grouping. All \V{frev} actual reversals occurred when adding the core layer.
+
+\tbl{familysplit}{Signs established by change and travel setting, with \V{newseedN} cases in each row.}{Home adds within-household duplicates and Middle adds the pooled middle count, each to the global count. Flips reports reversals established using all counts over all true reversals. A dash indicates that no reversal occurred.}
+
+\fig{errors}{\textbf{Point errors and bounds near zero after core family ties are added.} The panels show only cases with an absolute true revised gap below \V{nearbound} ties, \V{basenear} in A and \V{shortnear} in B. Positions on the vertical axis subtract the true gap from the point prediction and from each bound using all counts. Each interval therefore contains zero. The point in seed \V{missseed} falls on the wrong side of the sign threshold.}
+
+In \F{errors} the vertical line at a true gap of zero separates positive from negative revised gaps. The ordinate is the error of the point rule. To the left of the line, a positive error larger than the absolute gap produces a wrong sign. To the right, a sufficiently negative error does the same. A revised gap near zero is therefore a more informative check of the shortcut than a large value well away from either decision boundary.
+
+\T{misses} shows every interval that crosses zero with all counts available. In three of those cases the original and revised gaps had opposite signs. In the remaining three the groups kept their order. An analyst with access only to the stated counts could leave all six directions open without losing a single reversal that met the larger margin.
+
+\tbl{misses}{Unresolved signs using all counts in the additional family comparisons.}{Before is the starting combined gap. Point ignores new overlap. Lower and Upper incorporate all the released counts. Truth is the directly constructed revised gap used only for scoring. Values are in ties per person.}
+\FloatBarrier
+
+\subsection{A worked case of an incorrect sign}
+The base setting at seed \V{missseed} has \V{exampleNlow} people in the bottom fifth and \V{exampleNhigh} in the top. The point calculation predicts \(+\V{missestimate}\). Across all groups, \V{exampleD} added endpoints were duplicates. The middle groups account for \V{exampleM} of them. Household links identify \V{exampleKlow} in the bottom fifth and \V{exampleKhigh} in the top. After subtracting these known contributions, \(P'\) is \V{exampleP} and the unassigned total is \V{exampleLeft}. Either extreme group could absorb all of it under the count constraints. This gives
+\[
+ \left[P'-\frac{\text{\V{exampleLeft}}}{\text{\V{exampleNhigh}}},
+       \ P'+\frac{\text{\V{exampleLeft}}}{\text{\V{exampleNlow}}}\right]
+ \simeq [\V{misslower},\ \V{missupper}].
+\]
+The direct graph assigns \V{exampleBot} of the residual endpoints to the bottom and \V{exampleTop} to the top. The resulting gap of \V{misstruth} is negative. The difference in already known household duplicates accounts for most of the error in the point calculation.
+
+\section{Design record and checks}\label{sec:apprecord}
+\subsection{Preregistration and deviations}
+The research plans are dated private records. There was no public preregistration. We had seen the Virginia A contrast in saved endpoint summaries before specifying the distance analysis. Three other localities were used for development and did not enter the reported samples. The transfer to Virginia B, the new paired simulation runs, the margins, the intermediate distance comparisons and the initial summary tests were specified before examining those additional outcomes. The Massachusetts inclusion rule and matching analysis were recorded separately before inspecting its outcomes.
+
+The two-order decompositions, capped counts, general weight restrictions, co-location exclusions, quota changes and rounding checks were exploratory. The pooled middle count was suggested by results on the earlier simulations. We then specified the additional pairs of seeds and the five release comparisons before evaluating them. One co-location check initially treated the absence of a sign change as evidence of no change in magnitude. We corrected the check to read the actual increment. This affected the check alone. The geographic rules and locality set stayed fixed.
+
+\subsection{Numerical implementation}
+The local projection is equirectangular about the person-weighted centre of each locality. The nearest-neighbour search uses independent Gaussian perturbations with standard deviation one micrometre per coordinate. No difference in admission arose from using perturbed rather than original distances at the four sampled finite radii for the two main unit types. All event calculations use the original projected distances. We use integer cross-products for local signs, extended precision with a zero tolerance of \(10^{-11}\) ties for the mean sweep, and a numerical clearance of \(10^{-10}\) beyond the specified margin for summary calls.
+
+A separate calculation summed exact rational group means on both sides of \V{const35} sample-mean sign transitions at or above \dist{}. Direct sparse person graphs in Albemarle County, Roanoke city and Mecklenburg County reproduced the neighbour and combined gaps in \V{const24} checks. We also compared the refill search with exhaustive selection on small inputs. For the weight analysis we recovered \V{capmatch} earlier cap values and used integer incidence tables for both rankings. Exact fractions determine the bounds in \eqref{eq:crit}. An independent enumeration of the extreme allocations checked the reported duplicate intervals.
+
+\section{Locality results}\label{sec:applocal}
+\T{strongest} gives the \V{concaveboth1} localities for which both rankings retain the reversal beyond one exposure unit throughout the diminishing class with \(\rho=\V{half}\). For each ranking the table reports the least favourable gap at each endpoint. The two values may come from different weights. These are guarantees under the specified rules, with no sampling interpretation.
+
+\tbl{strongest}{Localities with more than one unit of separation under every tested diminishing schedule and both rankings.}{The largest short-radius gap must be below \(-1\) and the smallest open gap above \(+1\) in each block. Other localities can reverse under some weights or one ranking.}
+
+\T{placeA} reports the original Virginia sample. \T{placeB} and \T{placeBtwo} give the additional Virginia sample in county-code order. \T{placeC} gives the Massachusetts counties. In all four tables \(D\) is the neighbour gap and \(G\) is the combined gap. Subscripts indicate the distance limit. First denotes the earliest transition between nonzero signs after \dist{}. Last is the lasting reversal distance for opposite endpoints only. Both are in metres. Turns counts all sign changes on that path. The displayed distances are rounded, so two changes may appear to coincide.
+
+\tbl{placeA}{Virginia A. Household nominations and distinct person counts.}{Gaps are differences in mean degree per resident, top minus bottom. Distances refer to the neighbour layer. Equal displayed values for First and Last can conceal several closely spaced events.}
+
+\tbl{placeB}{Virginia B. Accomack County through Orange County.}{A dash in First indicates no sign change. A dash in Last indicates matching endpoint signs. Mecklenburg County changes sign repeatedly despite its positive endpoints.}
+
+\tbl{placeBtwo}{Virginia B continued. Remaining counties and independent cities.}{The definitions and rounding follow \T{placeB}. A locality appears once. Cities with independent county codes form separate populations.}
+
+\tbl{placeC}{Massachusetts. All eligible counties.}{Fifths are constructed separately in each county. The income cutoffs therefore differ across places. The gaps use the same sign convention as the Virginia tables.}
+\FloatBarrier

@@ -13,6 +13,10 @@ Statistics offices and research groups in the Netherlands, Denmark and Sweden bu
 - **Measures** (`builtnet.descriptors`, `builtnet.measures`): degree by layer, local clustering, three readings of excess closure ([docs/excess-closure.md](docs/excess-closure.md)), multiplex share, and the split of a naive difference between two networks into a population part and a construction part.
 - **Theory** (`builtnet.theory`): the expected degree and clustering of each layer under each rule, from group sizes and local density, without building a network.
 
+## Neighbour inequality study
+
+[Fewer households, more neighbours](paper/neighbour-inequality/main.pdf) examines how distance limits, household size and other network layers affect comparisons between income groups in 64 synthetic US localities. The [manuscript directory](paper/neighbour-inequality/) includes the LaTeX, tables, vector figures and build instructions.
+
 ## Install
 
 ```

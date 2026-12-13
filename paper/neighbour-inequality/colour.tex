@@ -1,0 +1,19 @@
+% Adapted from the author's shared article colour file.
+\definecolor{accent}{HTML}{1F5FA8}
+\definecolor{citegreen}{HTML}{10694E}
+\definecolor{linkred}{HTML}{A43829}
+\definecolor{urlviolet}{HTML}{354E82}
+\definecolor{boxback}{HTML}{F0F6FB}
+\definecolor{rowtint}{HTML}{EFF4F9}
+\definecolor{headtint}{HTML}{DCEAF6}
+\definecolor{ink}{HTML}{172A39}
+\definecolor{muted}{HTML}{445E70}
+\definecolor{hairline}{HTML}{B8CBD8}
+\hypersetup{colorlinks=true,linkcolor=linkred,citecolor=citegreen,urlcolor=urlviolet}
+\tcbset{resultbox/.style={enhanced,breakable,colback=boxback,colframe=accent,
+boxrule=0pt,frame hidden,borderline west={2pt}{0pt}{accent},arc=0pt,
+left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=8pt,after skip=8pt}}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\extrarowheight}{2.1pt}
+\newcommand{\result}[2]{\begin{tcolorbox}[resultbox]\small\textsf{\color{accent}\bfseries #1}\quad #2\end{tcolorbox}}

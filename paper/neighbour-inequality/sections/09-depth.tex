@@ -1,0 +1,122 @@
+\section{Income ranks between the extremes}\label{sec:incomeall}
+Appendices H to N report exploratory checks made after the main analysis using the same synthetic populations. We first ask how often the ordering of all five income groups reverses. A change of sign between the extreme fifths could coexist with little movement in the middle.
+
+Let \(\mu_q(r)\) denote the mean neighbour degree of residents in household income fifth \(q\) at radius \(r\). We take each mean within a locality before averaging localities equally. Every sample shows a decreasing average profile at \dist{} and an increasing one at the open limit (\F{incomeprofiles}). The local profiles differ. Just \V{dDescending} localities had four strictly descending steps at \dist{}. At the open limit, \V{dAscending} had four strictly ascending steps. Only \V{dFullOrder} met both conditions.
+
+\fig{incomeprofiles}{\textbf{The income profile of gains is more regular than either endpoint.} Gain is the open mean minus the mean at \dist{} within the same fifth. The lines connect five ordered groups. The horizontal spacing conveys rank, irrespective of the income differences between groups.}
+
+\T{incomeall} gives all ten comparisons. Of the \V{dTotalPairs} locality and pair combinations, \V{dPairUp} reversed upwards and \V{dPairStrict} did so by more than one tie at each endpoint. The sole downward change occurred in Caroline County, where the gap between the fourth and third fifths fell from \(+\V{dCarA}\) at \dist{} to \V{dCarB} at the open limit. The comparisons share residents and therefore cannot serve as independent repetitions.
+
+\tbl{incomeall}{Differences between higher and lower income fifths under the main ranking.}{The two mean gaps count neighbours per resident. Up and Down count strict sign changes. Gain \(+\) counts localities where the higher fifth gained more neighbours. The final column repeats the two direction counts for the union with household, school and work ties. All counts are out of \V{N}.}
+
+The gains \(\mu_q(\infty)-\mu_q(\V{radius})\) increased at every step in \V{dAscGain} localities. A less demanding check fits a line through the five means with equal weight per fifth. Its slope is \(\sum_{q=1}^5(q-3)\mu_q(r)/10\). The slope went from negative to positive in \V{dSlopeUp} localities. It increased in \V{dPositiveSlope}. Individual steps can still run against the trend.
+
+\FloatBarrier
+\clearpage
+\section{Distributions of neighbour degree}\label{sec:dist}
+A mean difference gives no direct count of how often a person from the top fifth has more neighbours than one from the bottom. Within each locality, we pair each top-fifth resident with every bottom-fifth resident. Let \(h_g(d)\) count residents of group \(g\) with degree \(d\). Giving half credit to equal degrees yields
+\[
+ \pi=\frac{\sum_d h_T(d)\bigl[\sum_{j<d}h_B(j)+h_B(d)/2\bigr]}{n_Tn_B}.
+\]
+This is a finite comparison of two distributions. The pairs share people and ties. We apply the same calculation to each resident's own gain. A quantile is the smallest degree at which the cumulative share reaches its stated level.
+
+\tbl{quantiles}{Comparisons of the extreme fifths by degree statistic.}{The reference is zero for top-minus-bottom differences and one half for \(\pi\). The columns count localities below or at the reference at \dist{}, above it when open, and changing sides in either direction. Gain \(+\) applies each statistic to within-person increments. For quantiles this requires ordering the individual gains.}
+
+Under the main ranking the median reversed in \V{dMedianRev} places. Equal starting medians accounted for \V{dMedianTie} places. The average \(\pi\) rose from \V{dProbBefore} to \V{dProbAfter} and crossed one half in \V{dRankRev} localities (\T{quantiles}). Ties accounted for \V{dTiedBefore}\% and \V{dTiedAfter}\% of pairs on average. For gains, the average \(\pi\) was \V{dProbExtra}.
+
+\fig{degreecdf}{\textbf{In Alexandria the two distributions cross.} Each curve gives the share of the group at or below each degree. With the open limit the top fifth has a higher median and a lower upper quartile. This locality illustrates a distinction between measures, and was chosen after inspection.}
+
+For the top fifth to dominate throughout, its cumulative share must be no higher at any degree and lower somewhere. At the open limit this held in \V{dDom} places. The curves crossed in the other \V{dCross}. Alexandria's mean gap was \(+\V{dAlexMean}\), its median gap \(+\V{dAlexMed}\) and its upper quartile gap \V{dAlexQ} (\F{degreecdf}). For gains, the top fifth dominated in \V{dDomGain} localities. After refilling the rankings, those counts fell to \V{dDomRefill} for open degree and \V{dDomGainRefill} for gains.
+
+\FloatBarrier
+\clearpage
+\section{Who gains neighbours?}\label{sec:entry}
+Some residents acquire neighbours only as the radius expands. Others add to an existing set. At \dist{}, \V{dZeroBottom}\% of bottom-fifth and \V{dZeroTop}\% of top-fifth residents had no neighbours on average. They could still have ties in other layers.
+
+\tbl{participation}{Residents by starting degree and whether their neighbour count grew, in per cent.}{Zero means an increase from zero neighbours. Positive means an increase from a positive count. Unchanged means no gain. The three percentages within a ranking sum to 100 before rounding. Each locality receives equal weight.}
+
+The open rule gives every resident neighbours. Under the main ranking \V{dUnchanged1}\% of people in the bottom fifth gained none on average, compared with \V{dUnchanged5}\% in the top fifth (\T{participation}). These residents had reached their entire open neighbourhood by \dist{}.
+
+For each fifth \(g\), divide the sum of gains for residents starting at zero by the size of the whole fifth to obtain \(E_g\). Define \(A_g\) likewise for residents starting above zero. Their common denominator makes the contributions additive (\F{gainparts}). The change in the gap is \(\Delta E+\Delta A\).
+
+\fig{gainparts}{\textbf{Gains from the two starting groups.} Each bar gives the mean increase in neighbour degree per resident in that fifth under the main ranking. Its two segments use a common denominator.}
+
+\tbl{initial}{Contributions to mean gains by initial neighbour degree.}{Subscripts \(B,T\) indicate bottom and top. Differences are top minus bottom. Sum adds the two differences. Both \(+\) counts places where both contributions to the shift were positive.}
+
+Of the \V{dGainGap} ties in the main ranking's average shift, \V{dEntry} came from residents starting at zero and \V{dExisting} from those starting above zero (\T{initial}). Refilling can change both the starting category and the gain of the same resident.
+
+\FloatBarrier
+\clearpage
+\section{Age and household composition}\label{sec:composition}
+We hold the network and ranks fixed and vary the distribution of residents' ages and own household sizes. For a cell \(z\), let \(p_{gz}\) be its share in group \(g\) and \(\mu_{gz}\) its mean degree. Within each locality we use
+\[
+ u_z=\min(p_{Tz},p_{Bz}),\qquad M_0=\sum_z u_z,\qquad
+ D^*=\sum_{z:u_z>0}\frac{u_z}{M_0}(\mu_{Tz}-\mu_{Bz}).
+\]
+The weights are identical for both groups and radii. \(M_0\) is the shared mass of the distributions, which can be small even when most residents have a counterpart in their cell.
+
+\tbl{reweight}{Local comparisons after giving both fifths the same composition.}{Med. and Min. describe \(100M_0\) over localities. The two gaps are mean person counts. Up counts upward reversals. Split counts places with fewer households and more people in the top fifth under the open rule.}
+
+Age bands begin at 0, 18, 35, 50 and 65. Household sizes run from one through four and five or more. Fine cells use exact size and five-year bands, split also at 18 and pooled from \V{dMaxAge}. With fine cells at least \V{dCommonB}\% of the bottom and \V{dCommonT}\% of the top fifth were in shared cells in every place. Shared mass fell as low as \V{dMinShare}\%. The estimates describe these common compositions. They cannot separate income from residential sorting.
+
+Joint coarse weights reduced the main ranking's mean open gap from \V{dOrigOpen} to \V{dAfterSize} (\T{reweight}). The same \V{dAllDesignM} localities reversed across all five main comparisons. The corresponding intersection under refilling contained \V{dAllDesignR} localities.
+
+\subsection{Changing the common distribution}
+We can also give both groups the cell distribution of either fifth, restricted to common cells and renormalised. Each gap is linear in those weights. Testing all three targets therefore covers every convex mixture (\T{targets}).
+
+\tbl{targets}{How often does a reversal survive a change of target?}{Shared uses the minimum shares. Bottom and Top use the indicated group's conditional shares. All requires every mixture, with a one-tie margin in the next column. Within gives the median percentage of the shared target in cells that reverse individually.}
+
+Under the main ranking the median share of the fine target in individually reversing cells was \V{dFineWithin}\%. A shared cell can contain just one resident in one group. These small cells limit the interpretation of separate cell comparisons.
+
+\FloatBarrier
+\clearpage
+\section{Last crossings for a class of weights}\label{sec:lasting}
+The endpoint test in \eqref{eq:joint} leaves a practical question. How wide must the distance limit be before all the admissible weights agree and continue to agree? Keep \(\rho=\V{half}\). By Proposition~\ref{prop:caps}, the least favourable gap at any radius is
+\[
+ L(r)=\min_{2\le k\le M}\min\{C_k(r),\, [C_1(r)+C_k(r)]/2\}.
+\]
+For a locality passing both endpoint tests, define \(d_m\) as the largest \(r\geq\V{radius}\) with \(L(r)\leq m\). The gap then exceeds \(m\) for every admissible weight at every \(r>d_m\). A pair at distance \(d_m\) enters only above that value. The last failure for any of the finitely many terms determines \(d_m\). Requiring both rankings takes the larger of their two cutoffs.
+
+\tbl{lasting}{Endpoint eligibility and lasting thresholds on matched localities.}{Start and End count places meeting the short and open tests. Both is their intersection. On that set, Full and Class give median thresholds in metres for person counts and all weights. Delay is the median paired difference. The final columns count class thresholds strictly below each indicated radius in metres.}
+
+At zero margin every one of the \V{dLater} eligible places under the main ranking needed a wider radius for the full class. The medians were \V{dBaseMed}\,m and \V{dWorstMed}\,m (\T{lasting}, \F{distancecover}). The median paired delay was \V{dMedDelay}\,m. In \V{dTwo} cases the last constraint was the half mixture of caps one and two. In Alexandria it used caps one and \V{dAlexCap}. Its threshold was \V{dAlexCut}\,m. At 200\,m only \V{dUnder200} of the \V{reversed} places had passed their lasting threshold. The largest, in Orange County, was \V{dWorstMax}\,m.
+
+\fig{distancecover}{\textbf{Share of the eligible set with a threshold at or below the plotted distance.} Each panel compares the same localities at zero margin. Panel B requires both rankings to pass. The curves show the distribution of the final cutoffs.}
+
+An early crossing need not last. Temporary success occurred in \V{dReturnMain} eligible places under the main ranking at zero margin. The longest separation between initial and lasting success was \V{dWaitMain}\,m. Under refilling it reached \V{dWaitRefill}\,m in Norfolk, where the two thresholds were \V{dEarlyNor} and \V{dLateNor}\,m.
+
+We checked the sweep in reverse. Starting from the open graph, we removed each block of equal distances and reconstructed cap \(k\) by adding the contributions of households of size at least \(k\) to cap \(k-1\). Both calculations agreed on all \V{dSweepN} cap, weight and margin records, including cases without a lasting crossing.
+
+\FloatBarrier
+\clearpage
+\section{Which fixed layers matter?}\label{sec:subsets}
+For each subset of household, school and work, we formed the union of its ties and subtracted neighbours already in that union, as in \eqref{eq:union}. Direct counts of every edge verified \V{dToy} small test unions.
+
+\tbl{layerall}{Reversals under every subset of the three fixed layers.}{Home denotes household ties. The two means and the four following counts refer to the main ranking. Stay columns give matching signs and Up gives upward reversals. Refill counts upward reversals after reranking. No comparison reversed downwards.}
+
+Adding work to neighbours, household and school retained \V{dWorkRetains} reversals, removed \V{dWorkLoss} and introduced \V{dWorkAdds} (\T{layerall}, \F{layerchanges}). Omitting the overlap correction changed reversal status in \V{dOverlapCases} of \V{dAllUnions} comparisons. Both involved small gaps. Roanoke County had \(+\V{dRoanoke}\) at \dist{} with household and school. Berkshire County had \(+\V{dBerkshire}\) at the open limit with school under refilling.
+
+\fig{layerchanges}{\textbf{How the set of reversing localities changes when one layer enters.} Rows show the other fixed layers already present, with H for household, W for work and S for school. Counts to the left are losses and counts to the right are gains under the main ranking.}
+
+At \dist{} the combined mean gap is \(+\V{dGlocality}\) with equal locality weights and \V{dGpopulation} with population weights. Pooling residents gives \V{dGpooled} (\T{estimands}). The summary can change sign even though every local comparison stays fixed.
+
+\tbl{estimands}{Three ways to summarise the same \V{N} places under the main ranking.}{\(D\) counts neighbours and \(G\) counts the union with all three fixed layers. Population weights use the whole locality in both means. Pooling uses each fifth's own population. All three keep the local income cutoffs.}
+
+\FloatBarrier
+\clearpage
+\section{Ruling out a reversal}\label{sec:band}
+A holder of aggregate counts may only need to know whether a gap could have crossed a specified margin. This can be easier to decide than the direction of the new gap. We revisit the \V{fn} family comparisons from \Sx{appfamily} using the same intervals. The margin grid and the decision categories below were chosen after the earlier analysis.
+
+\subsection{Two decisions from the same interval}
+Let \(x\) be the known initial gap and \([l,h]\) the interval for the revised gap. The revised value is above \(m\) if \(l>m\), below \(-m\) if \(h<-m\), and inside the band if \(-m\le l\le h\le m\). All other intervals leave its category open. We include equality in the band.
+
+If \(|x|\le m\), a strict reversal beyond \(m\) is impossible by definition. For \(x<-m\), a reversal is required if \(l>m\) and excluded if \(h\le m\). For \(x>m\), apply the same test to \([-h,-l]\). An interval crossing the boundary leaves the decision open under these constraints. For example, with \(x=2\) and \(m=1\), an interval \([0,2]\) leaves two possible final categories. Both exclude a reversal.
+
+\tbl{bandrelease}{What each release establishes at a one-tie margin.}{Outside combines positive and negative determinations. Inside counts intervals wholly in the band. Open counts unclassified revised gaps. No flip counts exclusions beyond the \V{dBandStart} known from the start. Open flip counts unresolved reversals. Each Seeds column counts seeds with all four decisions settled for the corresponding task.}
+
+With both extra summaries the final category was known in \V{dBandKnown} cases, including \V{dBandIn} inside the band. All four cases were classified for \V{dBandBlock} of \V{newseedN} seeds. For the reversal decision, the start alone settled \V{dBandStart} cases and the interval excluded a reversal in the remaining \V{dBandExcluded} (\T{bandrelease}). No actual reversal cleared this margin, so this result offers no test of sensitivity to such reversals.
+
+\tbl{bandgrid}{Decision counts across margins with both additional summaries.}{True gives observed reversals, Yes gives required reversals, Start gives exclusions from the initial gap alone and No gives further exclusions. Errors counts incorrect revised categories from the point shortcut. A correct shortcut prediction provides no interval guarantee.}
+
+\subsection{What the zero margin reveals}
+At zero margin the interval required \V{allboth} of \V{frev} observed reversals. Of the \V{dFlipOpen} comparisons left open, \V{dMissed} were genuine reversals (\T{bandgrid}). The shortcut made \V{dCal} category errors at one tie. Counts across margins reuse the same simulations. The complete replication tables retain every release, change, setting and seed.

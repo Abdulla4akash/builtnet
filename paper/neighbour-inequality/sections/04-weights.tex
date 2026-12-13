@@ -1,0 +1,59 @@
+\section{Counting households and people}\label{sec:weighting}
+\subsection{When does occupancy change the ranking?}
+For a resident \(p\), let \(\mathcal N_p(r)\) be the adjacent households at radius \(r\). A resident can reach \(U_p=|\mathcal N_p|\) households and \(L_p=\sum_{j\in\mathcal N_p}s_j\) people. We suppress \(r\) where it is fixed. Define
+\[
+ U_g=\frac{\sum_{p\in g} U_p}{n_g},
+ \qquad
+ S_g=\frac{\sum_{p\in g} L_p}{\sum_{p\in g} U_p}.
+\]
+Here \(S_g\) is the size of a destination drawn uniformly from all resident-to-household incidences in group \(g\). A home reached by many people appears many times. Taking a simple mean over distinct destination households would remove this weighting. Residents with no adjacent household still contribute to the denominator of \(U_g\). When a group has no incidences at all, its degree is zero and its occupancy ratio is undefined.
+
+For positive denominators, \(\bar L_g=U_gS_g\). If the top fifth reaches fewer households, it reaches more people precisely when
+\begin{equation}
+ \frac{S_T}{S_B}>\frac{U_B}{U_T}.\label{eq:threshold}
+\end{equation}
+An exact symmetric decomposition, of the form used to compare two rates \citep{kitagawa1955}, assigns the gap to a count term and an occupancy term,
+\begin{equation}
+ D=(U_T-U_B)\frac{S_T+S_B}{2}+(S_T-S_B)\frac{U_T+U_B}{2}.
+ \label{eq:balance}
+\end{equation}
+Each term averages the two possible orders of changing the factors. We apply the identity in every locality before averaging. The decomposition is arithmetic. It does not show what would happen if a household gained a member or moved.
+
+\subsection{A finite test for diminishing contributions}\label{sec:concave}
+A link to a household with four occupants can be worth one household, four people, or an intermediate amount. Let \(w(s)\) be the exposure assigned to a destination of size \(s\). Fix \(w(0)=0\) and \(w(1)=1\). Write \(a_j=w(j)-w(j-1)\) for the contribution of the \(j\)th occupant. These are increments of a size function. The occupants have no particular ordering or identity in this calculation.
+
+Consider the class
+\begin{equation}
+ 1=a_1\geq a_2\geq\cdots\geq a_M\geq0,\qquad a_2\geq \rho ,
+ \qquad 0\leq\rho\leq1,\label{eq:class}
+\end{equation}
+where \(M\) is the largest household size under consideration. The inequality expresses diminishing or constant marginal contributions. The analyst specifies a lower bound \(\rho\) on the second increment. After the second occupant, the class permits the contribution to fall all the way to zero. One common function applies at both radii and to both income groups.
+
+For a given locality, let \(C_k(r)\) be the top-minus-bottom gap when a destination of size \(s\) contributes \(\min(s,k)\). Thus \(C_1=\Delta U\) and \(C_M=D\). Let \(D_w\) denote the gap for an arbitrary \(w\). We can compute the full range of \(D_w\) using the finite list of cap gaps. This reduces a question about possible valuations to a question about counts.
+
+\begin{proposition}[Extremes under diminishing contributions]\label{prop:caps}
+At a fixed second increment \(a_2=t\), the smallest and largest gaps at radius \(r\) are
+\begin{equation}
+ \begin{split}
+ \ell_r(t)&=(1-t)C_1(r)+t\min_{2\leq k\leq M}C_k(r),\\
+ u_r(t)&=(1-t)C_1(r)+t\max_{2\leq k\leq M}C_k(r).
+ \end{split}\label{eq:weightbounds}
+\end{equation}
+Every admissible weight in \eqref{eq:class} yields a negative-to-positive reversal beyond margin \(m\geq0\) if and only if
+\begin{equation}
+ \max_{t\in\{\rho,1\}}u_{\V{radius}}(t)<-m
+ \quad\text{and}\quad
+ \min_{t\in\{\rho,1\}}\ell_{\infty}(t)>m .
+ \label{eq:joint}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set \(a_{M+1}=0\) and \(p_k=a_k-a_{k+1}\). The \(p_k\) are nonnegative and sum to one. At occupant \(j\), the marginal increment of \(\sum_k p_k\min(s,k)\) is \(\sum_{k\geq j}p_k=a_j\). The sum therefore equals \(w(s)\). Conversely, any such mixture has nonnegative nonincreasing increments. Since summing across destinations and taking group differences are linear, \(D_w(r)=\sum_k p_k C_k(r)\). Fixing \(a_2=t\) fixes \(p_1=1-t\). Putting all remaining mass on a minimising or maximising cap attains the two bounds. Each bound is affine in \(t\), so only the ends of \([\rho,1]\) matter. If either strict inequality fails, one attaining weight violates that part of the requested reversal. A single violation is sufficient even if different weights attain the two extrema.
+\end{proof}
+
+This representation is closely related to stochastic orders \citep{gushchin2017}. Pad each resident's list of destination sizes with zeros to a common length, then sample a resident and one list entry uniformly within a group. Expected weight is mean exposure divided by that length. With \(\rho=0\), comparison under all increasing concave weights reduces to comparing the capped expectations, since \(\min(s,k)=k-(k-s)_+\), where \(x_+=\max(x,0)\). The restriction on the second increment fixes or bounds the mass left for caps above one. It lets us ask about the same class of weights at both radii even when household counts alone favour opposite conclusions.
+
+The test also applies when the analyst requires the same conclusion under several candidate rankings. We intersect the sets of localities that pass each test. It would be incorrect to demand that a single weight minimise the gap in every locality. Robustness asks whether \emph{any} admissible weight can defeat a particular required inequality.
+
+Two comparisons clarify the role of the restrictions. With a constant contribution \(t\) for each additional occupant, the gap is \((1-t)C_1+tC_M\). With later increments free to range independently from zero to one, the cap representation need not hold. We compute the extrema of that larger class directly from the number of destinations with at least \(j\) residents (\Sx{appweights}). These analyses, including the half-weight illustration, are exploratory. The full curves show the consequences of other choices.
+\FloatBarrier

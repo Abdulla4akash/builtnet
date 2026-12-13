@@ -1,0 +1,64 @@
+\section{Combining layers and using summaries}\label{sec:union}
+\subsection{A similar movement from a different starting point}
+Let \(R\) count the distinct people linked to a resident through household, work or school. Let \(O(r)\) count neighbours already in that set. The top-minus-bottom difference in combined degree is
+\begin{equation}
+ G(r)=\Delta R+D(r)-\Delta O(r).
+ \label{eq:union}
+\end{equation}
+The fixed gap \(\Delta R\) cancels when comparing two radii. It remains in each endpoint. If \(x=G(\V{radius})\) and \(v=G(\infty)-x\) is positive, an upward reversal requires \(-v<x<0\). This condition distinguishes the role of the initial gap from the role of overlap. A small change in overlap makes \(v\) close to the neighbour shift, even when the initial combined gap lies far outside the reversal interval.
+
+The combined gap increased in all \V{comboPos} places. Of the \V{compound} reversals, \V{combinedStrict} cleared one tie at both endpoints. It already favoured the top fifth in \V{allpos} and stayed negative in \V{allneg}. In the remaining \V{compound} it crossed zero (\F{union}). All \V{jointOverlap} combined reversals also occurred in the neighbour layer. The absolute change in the overlap gap was at most \V{overlapmax} ties per person, while the combined shift ranged from \V{minshift} to \V{maxshift}. Small differences between groups in newly duplicated ties explain little of the change in the reversal count.
+
+\fig{union}{\textbf{The combined network often starts too far from zero to reverse.} A. A positive shift crosses zero only in the shaded region, above the diagonal and left of zero. B. A positive change in the overlap gap reduces the combined shift relative to the neighbour shift. The vertical scales differ substantially.}
+
+\tbl{combined}{Changes in the combined gap and counts by starting and ending sign.}{Mean error is the mean absolute difference between the combined and neighbour shifts. Stay \(+\) and Stay \(-\) refer to matching signs at both endpoints. All flips are upward.}
+
+In Virginia A the mean combined gap changed from \V{ATlo} to \(+\V{AThi}\) (\T{combined}). Only \V{Aall} localities changed sign, even though their sample mean did. Among the fixed layers alone, the local gaps ranged from \V{AfixedL} to \(+\V{AfixedH}\). Replacing the change in overlap by zero moved the combined prediction away from its actual value by just \V{Aerr} ties on average in absolute terms. The problem with inferring a local reversal from the mean lies mainly in the dispersion of the starting gaps.
+
+\subsection{What can a data holder establish from incomplete tables?}\label{sec:bounds}
+Consider a change that adds ties to a single layer without removing any old ones. Write \(G_0\) for the old combined gap, \(A_g\) for the sum of the added layer degrees among group \(g\), and \(d_g\) for the part of that sum already represented in the other layers. An edge contributes one endpoint to each person it joins. Both endpoints enter the count if both people belong to the same group. A pair already present in several layers is still a single duplicate.
+
+If the analyst ignores those duplicates, the revised gap estimate is \(P\). The exact gap \(G_1\) satisfies
+\begin{equation}
+ P=G_0+\frac{A_T}{n_T}-\frac{A_B}{n_B},
+ \qquad G_1=P-\frac{d_T}{n_T}+\frac{d_B}{n_B}.
+ \label{eq:point}
+\end{equation}
+Knowing only \(0\leq d_g\leq A_g\) gives the basic interval
+\([G_0-A_B/n_B,\ G_0+A_T/n_T]\).
+Suppose that the data holder also provides \(Q=\sum_g d_g\), the total duplicate endpoints across the population. Each group's duplicate count is at most \(Q\), so
+\begin{equation}
+ P-\frac{\min(A_T,Q)}{n_T}\ \leq\ G_1\ \leq\
+ P+\frac{\min(A_B,Q)}{n_B}.
+ \label{eq:global}
+\end{equation}
+This interval can be tightened if the analyst knows how many duplicates the other groups can absorb. \Sx{appbounds} gives the exact extrema under those count constraints.
+
+The information requirement is important. The holder can count \(Q\) directly, or multiply the population size by the difference between the overall increases in layer degree and union degree. The latter route uses a revised population-wide union mean. The revised means for the two income groups remain hidden. These bounds support a release of limited information after the rule has been applied. They do not forecast the effect from the old graph alone.
+
+We call a sign established when the entire interval lies strictly above \(m\) or below \(-m\). To establish a reversal we also need the known starting gap on the opposite side of the same margin. An interval that touches the margin leaves the question open. It need not correspond to a set of feasible networks attaining both extremes. In particular, a zero-crossing interval cannot by itself demonstrate that the sign is ambiguous among all possible graphs. Conversely, Proposition~\ref{prop:nonid} in \Sx{counter} constructs two graphs with identical summaries and opposite signs, even for an arbitrarily large fixed margin.
+
+\subsection{Geographic tests of the intervals}
+For the household distance change, the basic bounds established \V{baseSign} of \V{N} revised signs. A conservative version of the global bound using minimum group sizes established \V{floorSign}. With actual denominators and the global duplicate count, all \V{globSign} directions and all \V{compound} reversals were established (\T{unionrelease}). The shortcut \(P\) also gave \V{ptCorrect} correct signs. Here its success reflects the very small difference in overlap gains between the two groups.
+
+\tbl{unionrelease}{How often summaries establish the direction of the open combined gap.}{Basic, Min. size and Global count signs established. Reversals gives the number established by the global bound among true reversals. Width is its mean full width and the last column gives the smallest absolute revised gap.}
+
+\fig{intervals}{\textbf{What the additional duplicate count contributes.} A. The basic interval allows every added tie in either income group to duplicate an existing tie. Places are ordered by their true revised combined gap. B. Intervals using the global duplicate count for the eight gaps closest to zero. Colours distinguish the three samples.}
+
+\F{intervals} shows the distinction between a correct point estimate of the sign and an interval that proves it. We also looked between the endpoints. At \V{wronggrid} of \V{gridn} whole-metre comparisons from \V{start} to \V{end}\,m, \(P\) gave the opposite sign to the combined gap when anchored at \dist{}. Across the complete event paths in this range, the largest true gap missed in absolute value was approximately \V{worstgrid} ties. These are local failures near zero. Successive radii use almost identical graphs.
+
+\subsection{A separate test where overlap is substantial}
+An added family tie can coincide with a tie inside the household. This gives the point rule a harder test and the data holder a useful subset of duplicates to count. We generated \V{newseedN} paired synthetic populations at the smaller simulation scale. Each pair shares residents and homes but differs in the income dependence of school and work travel. We added a core family layer and then extended it to include partners and in-laws. Thus each seed contributes two settings and two changes. The \V{fn} comparisons represent \V{newseedN} seed pairs.
+
+We compared five releases. The basic and global releases use the information above. The household release adds the counts of duplicate endpoints within households by group. The middle release instead adds one number, the pooled duplicate count across the middle three fifths. Together with the global count, it fixes the sum for the two extreme fifths without giving their split. The final release uses both additions. The pooled-count idea arose during exploratory analysis of earlier simulations. We specified the comparison on fresh seed pairs before examining their results.
+
+\tbl{family}{Direction calls for the paired family-network experiment.}{Base and Short each cover \V{fhalf} comparisons at zero margin. Flips counts identified reversals out of \V{frev} across settings. Width is the average interval length. The last two columns give calls beyond the one-tie margin and incorrect calls at that margin. The last row supplies point estimates, which carry no guarantee.}
+
+The global release established \V{aggregatesign} revised signs. Adding the household information increased this count to \V{householdsign}. Adding the middle count alone raised it to \V{middlesign}. All counts together established \V{allsign}, with \V{sameN} of \V{sizeN} resolved in each travel setting (\T{family}). No interval gave an incorrect sign. The widths reveal why counting known duplicates was useful, particularly when the core family layer was introduced (\F{familywidth}).
+
+\fig{familywidth}{\textbf{Additional counts narrow uncertainty about overlap.} Points are median interval widths across paired seeds. Segments span the tenth to ninetieth percentiles. The horizontal axes are logarithmic. Middle and Household each add one type of information to the global release.}
+
+A high resolution rate for signs conceals a weaker result for reversals. Only \V{frev} comparisons actually reversed, and the tightest release established just \V{allboth} of them. None of the true reversals cleared a full tie at both endpoints. The point calculation got \V{fcorrect} of \V{fn} signs right. In seed \V{missseed}, it predicted \(+\V{missestimate}\) for a gap of \V{misstruth}. The interval \([\V{misslower},\,\V{missupper}]\) correctly left this case open. We give all unresolved cases in \T{misses}.
+
+\result{What the bounds establish}{The most informative release resolved \V{allsign} of \V{fn} revised signs and \V{allboth} of \V{frev} reversals. Its advantage is the ability to state a sufficient condition and withhold a claim. The experiment provides little evidence of an advantage in predictive accuracy.}
+\FloatBarrier

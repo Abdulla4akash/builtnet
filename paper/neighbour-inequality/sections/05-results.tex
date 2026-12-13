@@ -1,0 +1,88 @@
+\section{Results for neighbour degree}\label{sec:results}
+\subsection{Removing the limit reverses the ranking in most places}
+With a \dist{} limit, the top fifth had fewer neighbours per person in every Virginia A locality. Without the limit, it had more in all of them. The equal-locality gap moved from \V{Alo} to \(+\V{Ahi}\). The shift was positive in all three samples (\T{endpoints}). In Virginia B, the additional sample chosen to test this finding, \V{Bup} of \V{Bn} localities reversed. The remaining \V{same} already had a positive gap at \dist{}. All \V{Cn} Massachusetts counties reversed. No locality exhibited a positive-to-negative reversal for neighbour degree.
+
+\tbl{endpoints}{Top-minus-bottom difference in mean neighbour degree, in ties per person.}{Reversed counts negative-to-positive changes. Both \(>1\) counts reversals with absolute gaps strictly above one at both endpoints. Omit one is the range of mean changes after leaving out each locality in turn.}
+
+In Virginia A the bottom fifth gained \V{AaddL} neighbours and the top fifth gained \V{AaddH} (\F{degrees}). Both groups gained because expanding a fixed ranking can only add pairs. The ranking reversed because the groups gained at different rates. Omitting the most influential locality still left a mean change of at least \V{Amaxlo} ties in this sample. The smaller places started with a smaller average disadvantage for the top fifth and ended with a larger advantage. The Massachusetts sample had the largest mean change, \V{Cmove} ties.
+
+\fig{degrees}{\textbf{Both groups gain neighbours as the limit increases.} Points are equal-locality means for residents of each income group. Open retains the nomination quota without a radius. The five settings are shown at equal spacing for comparison. Segments between markers do not estimate crossing distances.}
+
+\result{Direction and size}{Removing the limit reversed \V{reversed} of \V{N} locality comparisons. Both endpoints cleared the one-tie margin in \V{strict} cases. The smaller count indicates how many reversals remain if a small gap at either endpoint is insufficient.}
+\subsection{A single crossing distance conceals local variation}
+The mean gap became persistently positive just beyond \V{Across}\,m in Virginia A, \V{Bcross}\,m in Virginia B and \V{Ccross}\,m in Massachusetts (\F{paths}). These are distances at which the event sequence changes sign. The displayed precision distinguishes adjacent events in a numerical calculation. It does not measure the positional accuracy of the residential records.
+
+\fig{paths}{\textbf{The mean gap crosses zero at different distances.} Lines connect means sampled each metre. Shading spans the empirical quartiles of the locality gaps at the same radius. Diamonds mark the final crossings of the exact mean paths. The bands describe heterogeneity across places.}
+
+Even within a sample, the means conceal substantial dispersion. The earliest and latest lasting local reversals across the study occurred at about \V{minradius} and \V{maxradius}\,m. There is no reason for the median of the crossing distances to equal the crossing of the mean. The latter depends on how far above or below zero every locality lies at the same radius, including localities that never reverse between endpoints.
+
+\tbl{crossings}{Distance in metres beyond which the gap stays positive.}{Mean refers to the crossing of the sample mean. Mean \(>1\) applies the one-tie threshold to that curve. Earliest, median and latest refer to the last crossings in localities with opposite endpoints. Repeated counts places with more than one sign change after the initial limit, including matching endpoints.}
+
+\T{crossings} also shows how far the mean must move to clear an additional tie. More importantly, \V{repeats} localities changed sign more than once after \dist{}. In Mecklenburg County the gap started at \(+\V{Mecklo}\), fell as low as \V{Meckmin} and ended at \(+\V{Meckhi}\). It changed sign \V{Meckchanges} times. The last change occurred near \V{meckLast}\,m (\F{turns}). A two-endpoint comparison correctly reports matching signs there. It would miss a substantial interval over which the opposite ordering held.
+
+\fig{turns}{\textbf{Crossings in individual localities.} A. Each point is one lasting local reversal. Small vertical offsets separate the points. An open diamond marks the mean curve's crossing. B. In Mecklenburg County the two clusters of ticks mark exact sign transitions. Several occur within one metre. The plotted gap is sampled at whole metres.}
+
+\subsection{Who fills the nomination quota?}
+At \dist{} in Virginia A, \V{AhalvesL}\% of bottom-fifth residents belonged to households that filled all ten places, compared with \V{Ahalves}\% in the top fifth. The bottom fifth reached the quota more often in all three samples (\F{quota}). A group whose households already nominate ten nearby homes has fewer unused choices when the radius expands. It can still gain incoming nominations.
+
+\fig{quota}{\textbf{The distance limit restricts outgoing choices unevenly.} Each point is the mean share of residents whose household nominated ten destinations. Both groups reach the quota under the open rule. Incoming-only neighbours are excluded from this diagnostic.}
+
+We divide neighbour degree into one person per outgoing nomination, the additional residents of those destinations, and everyone at destinations that nominate the origin without a return nomination. Reciprocal pairs count toward outgoing nominations and their additional residents. Each of the three terms contributes to the negative Virginia A gap at \dist{} (\T{components}). With the limit removed, the difference in outgoing counts is zero by construction. Additional occupants contribute \(+\V{Aout}\) and incoming-only destinations contribute \V{Ain} ties. Their sum gives the open gap of \(+\V{Ahi}\). In Virginia B the incoming term has the other sign, but additional occupants remain the larger contribution.
+
+\tbl{components}{The three contributions to the neighbour gap, in ties per person.}{Out counts one per nominated household, Extra counts remaining residents of those households, and In only counts people in households reached only through incoming nominations. Each block sums to the corresponding gap before rounding.}
+
+\subsection{Fewer households can yield more people}
+Without a radius, the top fifth reached fewer distinct households in all \V{N} places. Its difference in the number of households reached ranged from \V{minunit} to \V{maxunit}. Yet the same group's advantage in the number of people reached ranged from \V{minfinal} to \V{maxfinal}. The reversal in this comparison of units occurred within every locality. It does not arise from averaging places with different group sizes.
+
+\fig{occupancy}{\textbf{Household counts and person counts order the groups differently.} A. Each point lies below the equality line for the number of adjacent households under the open rule. B. Each observed occupancy ratio \(S_T/S_B\) exceeds the ratio \(U_B/U_T\) needed for equal person counts. Axes in B have different scales.}
+
+Virginia A provides a numerical example of \eqref{eq:threshold}. The mean numbers of linked households were \V{AUhi} for the top fifth and \V{AUlo} for the bottom fifth. The corresponding destination occupancies averaged \V{AShi} and \V{ASlo}. The small disadvantage in households was more than offset by the size of the households reached. \F{occupancy} evaluates this comparison locally, with ratios calculated inside each place.
+
+\tbl{occupancy}{Decomposition of the unrestricted person gap.}{\(U\) counts adjacent households per resident and \(S\) counts people per adjacent household, weighted by incidences. Subscripts \(B\) and \(T\) denote bottom and top. The last two columns are the means of the locality terms in \eqref{eq:balance}, in ties per person.}
+
+The mean unit term in Virginia A was \V{AUE} and the occupancy term was \(+\V{ASE}\) (\T{occupancy}). The two terms often pointed in opposite directions even at \dist{}. The main difference with a short limit was the much larger deficit in homes reached (\F{balance}). This distinction explains why counting homes alone gives no upward reversals and one downward reversal across the \V{N} places. The people and household comparisons use exactly the same selected pairs.
+
+\fig{balance}{\textbf{The negative contribution of household counts contracts.} Each point splits a locality's person gap into the two additive terms in \eqref{eq:balance}. Points above the sloping line have a positive gap. Panel B enlarges the horizontal scale to show the smaller differences in household counts after the limit is removed.}
+
+\subsection{How much must another occupant count?}
+We next let a destination contribute at most \(k\) occupants, with no change to the nominations. Moving from a cap of one to a cap of two changed the number of upward reversals from \V{capOne} to \V{capTwo}. Counting all occupants yielded \V{reversed} (\F{caps}). The count need not grow with the cap. In a place where extra occupants raise the short-radius gap above zero, an endpoint reversal can disappear.
+
+\fig{caps}{\textbf{Counting a second person changes the comparison.} Each point is a mean of locality gaps under the same nominations. The horizontal axis varies the maximum contribution from each destination household. All restores the person count. A cap changes a weight and does not remove any named individuals.}
+
+For a simple alternative, give every additional occupant the same increment \(t\). Under the open rule the household and person gaps always have opposite signs. The value of \(t\) at which the groups have equal weighted exposure is \(-C_1/(C_M-C_1)\). This break-even value ranged from \V{lambdaMin} to \V{lambdaMax} across localities. It identifies where the open gap changes sign. Establishing a reversal requires a condition at the short radius as well.
+
+The diminishing-increment test imposes a stronger requirement. With the second increment fixed, both endpoint conditions can be checked against every later schedule using Proposition~\ref{prop:caps}. All but one locality pass simultaneously throughout the open interval from approximately \V{critL} to \V{critU} for \(t\) (\F{guarantees}). The only exception is Caroline County, where even one unit per household favours the top group at \dist{} and every higher cap retains that sign. The interval endpoints are determined by different places, as shown in \Sx{appweights}. This interval is a descriptive feature of these data, selected by examining the whole set of possible weights.
+
+\fig{guarantees}{\textbf{How the guarantee depends on the second occupant.} A. At each fixed \(t\), the count includes only places with a reversal under every permitted later schedule. B. The guarantee must hold for all second increments from \(t\) through one. A vertical guide marks one half. Curves show successive intervals between exact changes, with strict endpoint conventions given in the text.}
+
+A more useful question is whether the result survives without fixing a precise value of \(t\). Suppose only that the second occupant contributes at least half a unit and that subsequent contributions can decline to zero. Every one of the \V{reversed} full-count reversals survives over this entire class. Requiring the absolute gaps to exceed one at both endpoints leaves \V{concaveinitial1}. Dropping the ordering requirement on later contributions reduces the number of sign guarantees to \V{freeinitial0} (\T{weights}).
+
+\tbl{weights}{Localities with a guaranteed reversal when the second occupant contributes at least half a unit.}{Main uses the standard ranking. Refill excludes matching coordinates before nomination. Both requires success in the same locality under both rankings. Constant gives each additional person the same increment. Free allows each later increment to vary independently between zero and one.}
+
+Checking just the cap of two and the full count gives the same decisions at this half-weight threshold. We also compared this shortcut with the complete test over all lower bounds on the second increment. The decisions can differ, although we found few examples. \Sx{appweights} gives the comparison and a counterexample in Richmond city.
+
+\subsection{Shared coordinates and the order of exclusions}\label{sec:shared}
+In Virginia A, \V{Axy} of \V{Apairs} distinct household pairs under the open rule shared their coordinates (\V{Aco}\%). Among these pairs, \V{Adiffid}\% had different residence identifiers. The large number of co-located records changes the interpretation of a short radius. It includes a substantial group of selected households regardless of how small the positive radius becomes.
+
+\T{shared} divides the \dist{} gap into contributions at zero and positive distance. In Virginia A they were \V{Azero} and \(+\V{Apositive}\) ties. Simply deleting the zero-distance pairs would therefore change the sign of this sample's short-radius mean. The decomposition differs in Massachusetts, where the positive-distance contribution also favours the bottom fifth. \F{shared} shows how much locality variation is concealed by the three means.
+
+\tbl{shared}{Co-location and the contributions to the \dist{} gap.}{Pairs counts distinct nominated household pairs without a radius. IDs differ is conditional on co-location. The two signed contributions count people at \dist{} on the original rankings. Refill gives the last crossing of the mean gap after co-located households are excluded from ranking.}
+\fig{shared}{\textbf{A coordinate match and its removal have different effects.} A. Contribution from co-located pairs to the \dist{} gap. B. Change in the unrestricted person gap after excluding those candidates and refilling, relative to the original open comparison. The horizontal axis in both panels is the initial share of co-located pairs.}
+
+Dropping co-located nominations without replacement left \V{drop_coords} upward reversals. Excluding the same candidates before selecting the nearest households left \V{refill_coords}. The difference arises because deletion uses up nomination slots, whereas the second procedure searches farther for eligible destinations. Excluding only households with the same location identifier and refilling preserved \V{refill_location} reversals. We report the six losses under coordinate exclusion individually in \Sx{appspatial}.
+
+The distinction also matters for the weighting test. At full person weight the coordinate exclusion retained \V{refill_coords} reversals. Requiring success for every diminishing schedule in the half-weight class reduced the number to \V{concaverefill0}. The same places passed under the original ranking. Only \V{concaveboth1} met the one-unit margin under all these choices (\F{safety}). Thus robustness to occupant weights on the original graph gives limited information about robustness to a change in the candidate list.
+
+\fig{safety}{\textbf{Which places remain reversed under all diminishing weights?} The horizontal coordinate is the largest \dist{} gap over the half-weight class. The vertical coordinate is the smallest open gap. A point in the shaded quadrant meets both strict sign conditions. The two extrema need not occur under the same schedule.}
+
+\result{Occupancy and geography}{The \V{reversed} reversals under full person counts all survive diminishing contributions with a second increment of at least one half. In \V{concaveboth0} places the conclusion also survives excluding co-located candidates and refilling. A change in eligibility is a more demanding check than a change in the weights alone.}
+
+\subsection{Changing the selected unit}
+Selecting residence locations yielded \V{residenceflip} reversals when the radius alone changed. A residence location can contribute several households at once. The largest such unit in Virginia A contained \V{maxLocation} people. Its influence depends on which groups reach it. The wide spread of location gaps in \F{unit} illustrates why even the direction of an open household gap can be a poor guide to the corresponding location gap.
+
+\fig{unit}{\textbf{Switching the unit while leaving the radius open.} Each point compares the same residents under two sets of nominations. The diagonal gives equality. Both axes count people per resident, on different scales. The residence rule omits links within a location.}
+
+A comparison that changes both unit and distance can suggest that little happened. In Virginia A the mean gap changed by \(+\V{Ajointmove}\) ties from households at \dist{} to locations without a radius. Yet the mean absolute change was \V{Ajointabs} and \V{Ajoint} places reversed. The two changes tended to offset one another in this sample. They did not offset to the same extent in Virginia B or Massachusetts (\T{factorial}).
+
+\tbl{factorial}{Four constructions of the person gap and the joint change.}{H selects households and R selects occupied residence locations. Joint subtracts H at \dist{} from open R. Abs. joint averages the absolute value of the same difference over localities. A decomposition of the two changes is given in \T{interaction}.}
+\FloatBarrier
