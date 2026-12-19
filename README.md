@@ -24,6 +24,8 @@ Python 3.11 or later; numpy and scipy. `pip install "builtnet[analysis]"` adds s
 ## Quick start
 
 ```python
+import numpy as np
+
 from builtnet import cards, scenarios, world
 from builtnet.rulesets import build
 from builtnet.descriptors import position_descriptors
@@ -32,8 +34,21 @@ w = world.generate(scenarios.base("small"), seed=1)          # a synthetic popul
 for name in ("nl-2018", "nl-series", "dk", "se"):
     net = build(w, cards.load(name), seed=1)
     d = position_descriptors(net)
-    print(name, round(float(d["degree_total"][net.active].mean()), 1), round(float(d["clustering"][net.active].mean()), 3))
+    degree = d["degree_total"][net.active].mean()
+    clustering = np.nanmean(d["clustering"][net.active])   # undefined (nan) for people with fewer than two ties
+    print(name, round(float(degree), 1), round(float(clustering), 3))
 ```
+
+This prints mean degree and mean local clustering for one synthetic population under each of the four rule-sets.
+
+```
+nl-2018 87.4 0.491
+nl-series 96.1 0.43
+dk 79.2 0.46
+se 21.8 0.416
+```
+
+The population is the same in every row. Only the construction rule changes.
 
 On your own tables:
 
@@ -65,10 +80,29 @@ theory.neighbour_none(2.0)                        # share of households with no 
 
 The rule decides which feature of the population a measure reports: under random selection, work-layer clustering tracks employer size; under nearest-home selection, it hardly does.
 
+## Tests
+
+```
+git clone https://github.com/Abdulla4akash/builtnet && cd builtnet
+pip install -e ".[test]"
+python -m pytest tests
+```
+
+The suite has 79 tests (78 pass and one is skipped) and runs in a few seconds. It checks each rule on small cases with known answers and checks the theory against built networks within the tolerance stated in each test. A separate script, `scripts/check_triangles_vs_igraph.py`, compares the triangle count with python-igraph on full-size synthetic networks.
+
+## Limitations
+
+- The construction cards approximate their published sources. Each field carries a status (*documented*, *inferred* or *assumed*) and each card lists what it leaves out. Corrections from the builders of the networks are welcome as issues.
+- The populations are synthetic. No register microdata are included or needed, so the package shows what a rule does to a known population. It does not reproduce any national network.
+- The closed-form predictions are approximations. `tests/test_theory.py` states the tolerance that each one meets on built networks.
+
 ## Status and citation
 
-Version 0.1.0, 13 November 2026. Research software accompanying the paper *Built, not observed: construction rules and the comparability of register-based population networks* (preprint, 2026). Please cite both; see [CITATION.cff](CITATION.cff).
+Version 0.1.0, 13 November 2026. Research software accompanying two preprints, neither peer reviewed:
 
-The construction cards approximate their sources, and each lists what it leaves out. Corrections from the builders of the networks are welcome as issues. No register microdata are included or needed.
+- *Built, not observed: construction rules and the comparability of register-based population networks*. Zenodo, 2026. [doi:10.5281/zenodo.24374075](https://doi.org/10.5281/zenodo.24374075)
+- *builtnet: Executable construction rules for register-based population networks*. Zenodo, 2026. [doi:10.5281/zenodo.24629855](https://doi.org/10.5281/zenodo.24629855)
+
+Please cite the software and the first paper. See [CITATION.cff](CITATION.cff).
 
 Licence: MIT.
